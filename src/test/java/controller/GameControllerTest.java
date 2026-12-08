@@ -137,11 +137,22 @@ public class GameControllerTest {
         Territory from = c.findTerritoryByName(state, "Western United States");
         Territory to = c.findTerritoryByName(state, "Eastern United States");
         Player defender = to.getOwner();
+        assertThrows(IllegalStateException.class,
+                () -> c.completeConquest(state, 3));
+        assertEquals(6, from.getArmyCount());
+        assertEquals(1, to.getArmyCount());
         BattleResult result = c.executeAttackRound(state, from, to, 3, 1);
         assertNotNull(result);
         assertEquals(6, from.getArmyCount());
         assertEquals(0, to.getArmyCount());
         assertTrue(state.isConquestMoveRequired());
+        to.setOwner(null);
+        assertThrows(IllegalStateException.class,
+                () -> c.completeConquest(state, 3));
+        assertEquals(6, from.getArmyCount());
+        assertEquals(0, to.getArmyCount());
+        assertTrue(state.isConquestMoveRequired());
+        to.setOwner(defender);
         assertThrows(IllegalStateException.class, () -> c.endPhase(state));
         assertEquals(GamePhase.ATTACK, state.getCurrentPhase());
         assertThrows(IllegalArgumentException.class,

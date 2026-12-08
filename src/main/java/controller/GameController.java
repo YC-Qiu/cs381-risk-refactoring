@@ -89,8 +89,13 @@ public final class GameController {
     public void completeConquest(
             final GameState gameState, final int armies) {
         PendingConquest pending = gameState.getPendingConquest();
-        Player defender = pending == null
-                ? null : pending.getDestination().getOwner();
+        if (pending == null) {
+            throw new IllegalStateException("No conquest move is pending");
+        }
+        Player defender = pending.getDestination().getOwner();
+        if (defender == null) {
+            throw new IllegalStateException("Conquered territory has no owner");
+        }
         attackService.completeConquest(gameState, armies);
         gameLoopService.resolvePostConquestState(defender, gameState);
     }
