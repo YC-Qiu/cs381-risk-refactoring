@@ -7,6 +7,7 @@ Original repository: https://github.com/nu-cs-sqe/course-project-20252603-team-1
 Baseline: 8b081cdbbea0bd10b669f559608678cb08d214f8. Original team authorship is retained; the CS381 changes introduce a gameplay controller, grouped state transitions, a dice interface, and 14 regression tests.
 
 - [Final report](docs/final-submission/Final_Report.md)
+- [Submission PDF](docs/final-submission/Final_Report.pdf)
 - [Initial PlantUML](docs/final-submission/before.puml) and [refactored PlantUML](docs/final-submission/after.puml)
 - [Verification and manual walkthrough](docs/final-submission/VERIFICATION.md)
 
@@ -142,6 +143,7 @@ The generated runtime is platform-specific and is stored under `build/image/`.
 ```text
 src/main/java/
 |-- domain/    Board constants and territory catalog data
+|-- controller/ Gameplay use-case boundary, independent of JavaFX
 |-- model/     Game state, players, territories, phases, and battle results
 |-- service/   Setup, reinforcement, attack, fortify, game-flow, and win logic
 `-- ui/        JavaFX application, screens, popups, and board layout
@@ -180,7 +182,7 @@ This is a coursework project focused on applying software quality practices to
 an actively developed game implementation. It is not affiliated with or
 endorsed by the publishers of Risk.
 
-## Special Notes/Exceptions
+## Original SQE Project Notes/Exceptions
 - UI and Tests have their own unique (looser) checkstyle rules that better fit their code. Please see the config folder for details
 - Emphasis was not put into UI for mutation testing or code coverage during testing, as it was out of scope
 - This project was extended to be due 2 days after the due date so that all code could be completed to our standards

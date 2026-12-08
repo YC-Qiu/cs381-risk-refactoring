@@ -468,13 +468,13 @@ Before: the UI initialized the adjacency lookup required for connected-territory
 
 #### 5. Added regression coverage and aligned supporting configuration
 
-Fourteen new controller tests exercise UC-01 through UC-06 and invalid-state cases. Existing test fixtures were updated to use valid grouped state transitions and real board membership. The PIT target configuration now includes controller.* so a future mutation run includes the new code; no mutation score is claimed. The README now correctly states that all simulation switches are disabled by default, matching Main.
+Fourteen new controller tests exercise UC-01 through UC-06 and invalid-state cases. Existing fixtures use valid grouped state transitions and real board membership. The PIT target configuration includes controller.*. Explicit conquest preconditions reject a missing pending move or defender before any army changes; regression assertions cover both cases. The README correctly states that all simulation switches are disabled by default, matching Main.
 
 ### Validation and evidence
 
 The baseline passed 424 of 424 JUnit tests. The refactored source passed 438 of 438, with zero skipped or failed tests. Checkstyle 10.23.0 passed for main, UI, and test sources using the repository’s respective configurations. A separate javac compilation including module-info.java also succeeded. Evidence logs are included under docs/final-submission/evidence.
 
-The tests ran through the JUnit Platform launcher with JDK 11.0.29 and the cached declared dependencies, including JavaFX 17.0.2 and JUnit Jupiter 5.10.0. Gradle could not connect to its daemon in the execution environment, so these results are direct compilation/test results rather than a successful Gradle build. SpotBugs, JaCoCo coverage, and PIT mutation testing were not completed. An interactive end-to-end JavaFX walkthrough was not completed; the manual checklist is supplied separately.
+Local tests used the JUnit Platform launcher with JDK 11.0.29, JavaFX 17.0.2, and JUnit Jupiter 5.10.0. After a local Gradle daemon connection failure, GitHub Actions completed ./gradlew build on Ubuntu with JDK 11, including JUnit, Checkstyle, SpotBugs, JaCoCo, and PIT. The CI run and mutation results are recorded in VERIFICATION.md. An interactive end-to-end JavaFX walkthrough was not completed; the manual checklist is supplied separately.
 
 The new tests cover player validation, the complete claim/initial-placement/reinforcement sequence, repeated-claim rejection, scripted conquest and elimination, legal and illegal fortification, early phase-end rejection, invalid dice, final conquest, invalid winners, reopening a finished game, failed reinforcement calculation, and invalid allocation without partial turn updates. Passing tests support these behaviors; they do not prove every possible sequence of mutations through the remaining public model APIs is valid.
 

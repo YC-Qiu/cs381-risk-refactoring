@@ -1,0 +1,37 @@
+GitHub Actions: https://github.com/YC-Qiu/cs381-risk-refactoring/actions/runs/48160636866
+Code commit: 123269960067ccc4b0a6a2aba8d7f6bdbbe94344
+Command: ./gradlew build
+Environment: Ubuntu, Temurin JDK 11, Gradle 8.10
+Full log and verification-reports artifact are available in the linked run.
+
+2026-12-08T21:03:10.1027426Z > Task :compileJava
+2026-12-08T21:03:10.2956278Z > Task :processResources
+2026-12-08T21:03:10.2958434Z > Task :classes
+2026-12-08T21:03:10.9936890Z > Task :jar
+2026-12-08T21:03:11.6937982Z > Task :startScripts
+2026-12-08T21:03:11.8941146Z > Task :distTar
+2026-12-08T21:03:12.8961372Z > Task :distZip
+2026-12-08T21:03:12.8968568Z > Task :assemble
+2026-12-08T21:03:15.4944209Z > Task :compileTestJava
+2026-12-08T21:03:15.5003159Z > Task :processTestResources
+2026-12-08T21:03:15.5010290Z > Task :testClasses
+2026-12-08T21:03:17.6091461Z > Task :spotbugsMain
+2026-12-08T21:03:26.3060872Z > Task :checkstyleMain
+2026-12-08T21:03:26.9961159Z > Task :spotbugsMain
+2026-12-08T21:03:29.9980128Z > Task :checkstyleUi
+2026-12-08T21:03:30.0060674Z > Task :spotbugsTest
+2026-12-08T21:03:32.0993038Z > Task :checkstyleTest
+2026-12-08T21:03:32.1050619Z > Task :spotbugsMain
+2026-12-08T21:03:42.0050492Z > Task :test
+2026-12-08T21:03:42.0140494Z > Task :spotbugsTest
+2026-12-08T21:03:44.8040808Z > Task :jacocoTestReport
+2026-12-08T21:03:44.8130722Z > Task :spotbugsMain
+2026-12-08T21:03:47.7980244Z > Task :spotbugsTest
+2026-12-08T21:03:47.8441122Z > Task :pitest
+2026-12-08T21:04:29.4001269Z >> Line Coverage (for mutated classes only): 891/911 (98%)
+2026-12-08T21:04:29.4001691Z >> Generated 521 mutations Killed 497 (95%)
+2026-12-08T21:04:29.4002092Z >> Mutations with no coverage 14. Test strength 98%
+2026-12-08T21:04:29.4938649Z > Task :check
+2026-12-08T21:04:29.4939443Z > Task :build
+2026-12-08T21:04:29.5935717Z BUILD SUCCESSFUL in 1m 33s
+2026-12-08T21:04:46.4980783Z > Task :noop UP-TO-DATE
