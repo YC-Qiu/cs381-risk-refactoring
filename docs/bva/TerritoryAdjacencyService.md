@@ -1,0 +1,50 @@
+# TerritoryAdjacencyService BVA
+
+### Method under test: `areAdjacent(Territory a, Territory b)`
+
+|              | State of the System | Expected output | Implemented?              |
+|--------------|---------------------|-----------------|---------------------------|
+| TC1_areAdjacent_knownAdjacent  | Two known adjacent territories (Alaska, Alberta) | true | :white_check_mark: |
+| TC2_areAdjacent_bidirectional  | Same pair reversed (Alberta, Alaska) | true | :white_check_mark: |
+| TC3_areAdjacent_nonAdjacent  | Non-adjacent pair (Alaska, Brazil) | false | :white_check_mark: |
+| TC4_areAdjacent_sameTerritory  | Same territory compared to itself (Alaska, Alaska) | false | :white_check_mark: |
+
+### Method under test: `initializeTerritoryAdjacency(List<Territory> list)`
+
+|              | State of the System | Expected output | Implemented?              |
+|--------------|---------------------|-----------------|---------------------------|
+| TC5_initialize_duplicateNames  | list contains duplicate-name territories | throws IllegalArgumentException | :white_check_mark: |
+| TC15_initialize_clearsPreviousMappings | service is initialized once with all territories, then reinitialized with only Alaska and Alberta | backing territory map contains only the second initialization's two entries | :white_check_mark: |
+
+### Method under test: `areConnectedThroughOwnedTerritories(Player, Territory, Territory, GameState)`
+
+|                                                                           | State of the System | Expected output | Implemented?              |
+|---------------------------------------------------------------------------|---------------------|-----------------|---------------------------|
+| areConnectedThroughOwnedTerritories_skipsDuplicateQueuedTerritories       | Player owns Western United States, Alberta, Ontario, and Quebec; BFS queues Alberta and Ontario from source, then revisits Ontario while processing Alberta | returns true and avoids adding a duplicate queued territory | :white_check_mark: |
+| TC14_connectedThroughOwnedTerritories_returnsFalseIfNoOwnedPathExists     | Player owns Alaska, Alberta, and Brazil, but there is no owned-territory path from Alaska to Brazil | false | :white_check_mark: |
+| TC15_connectedThroughOwnedTerritories_returnsFalseWhenSourceIsUnowned     | Source territory is not owned by the player, while the destination is owned | false | :white_check_mark: |
+| TC16_connectedThroughOwnedTerritories_returnsFalseWIfDestinationIsUnowned | Destination territory is not owned by the player, while the source is owned | false | :white_check_mark: |
+
+### Method under test: `getAdjacentTerritories(Territory t)`
+
+|              | State of the System | Expected output | Implemented?              |
+|--------------|---------------------|-----------------|---------------------------|
+| TC6_getAdjacent_afterInitialize  | adjacency initialized with relevant neighbors | returns expected neighbor list (contains NW Territory, Alberta, Kamchatka for Alaska) | :white_check_mark: |
+| TC7_getAdjacent_noDuplicates  | adjacency initialized for all territories | returned list has no duplicates | :white_check_mark: |
+| TC8_getAdjacent_allTerritoriesHaveAdjacency  | adjacency initialized for all 42 territories | each territory has adjacency entries matching catalog size | :white_check_mark: |
+| TC9_getAdjacent_whenNotInitialized  | adjacency not initialized | returns empty list | :white_check_mark: |
+
+### Method under test: `createAllTerritories()`
+
+|              | State of the System | Expected output | Implemented?              |
+|--------------|---------------------|-----------------|---------------------------|
+| TC10_createAll_assignsContinents  | fresh call to createAllTerritories() | territories contain correct continents for sample names (Alaska, Brazil, Ukraine, Egypt, India, Indonesia) | :white_check_mark: |
+| TC11_createAll_returns42Unique  | fresh call | returns 42 territories with unique names | :white_check_mark: |
+
+### Method under test: `findByName(List<Territory>, String name)`
+
+|              | State of the System | Expected output | Implemented?              |
+|--------------|---------------------|-----------------|---------------------------|
+| TC12_findByName_found  | list contains named territory (Alaska) | returns matching Territory with correct continent | :white_check_mark: |
+| TC13_findByName_missingName  | name not present in list | throws IllegalArgumentException | :white_check_mark: |
+
