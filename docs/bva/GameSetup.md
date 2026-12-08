@@ -96,3 +96,4 @@
 | TC1_multipleOtherwiseValidRepeatedNames | Two normally valid names are entered as repeats. A third+ name is unqiue. | The system throws and error and rejects the names. | :white_check_mark:          |
 | TC2_multipleOtherwiseValidNoRepeatedNames | All three names are entered as unique. Otherwise valid.                   | The system works normally and generates a name list. | :white_check_mark:          |
 
+

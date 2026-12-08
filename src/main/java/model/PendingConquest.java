@@ -50,3 +50,4 @@ public final class PendingConquest {
         return maximumArmiesToMove;
     }
 }
+

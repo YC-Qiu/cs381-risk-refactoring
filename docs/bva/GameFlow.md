@@ -61,3 +61,4 @@
 | TC3: Current player missing          | Current player is not in the turn order  | IllegalStateException               | :white_check_mark: |
 | TC4: No active player in turn order   | Active players contain no turn-order player | IllegalStateException            | :white_check_mark: |
 | TC5: Wraps to current player         | Only current player is active            | Current player is returned          | :white_check_mark: |
+

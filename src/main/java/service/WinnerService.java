@@ -1,6 +1,5 @@
 package service;
 
-import model.GamePhase;
 import model.GameState;
 import model.Player;
 
@@ -31,9 +30,8 @@ public class WinnerService {
             return false;
         }
 
-        gameState.setCurrentPhase(GamePhase.ENDGAME);
-        gameState.setGameFinished(true);
-        gameState.setWinner(winner);
+        gameState.finishGame(winner);
         return true;
     }
 }
+

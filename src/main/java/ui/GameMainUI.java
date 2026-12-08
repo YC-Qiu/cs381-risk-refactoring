@@ -1,5 +1,7 @@
 package ui;
 
+import controller.GameController;
+
 import javafx.beans.binding.NumberBinding;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -36,19 +38,11 @@ import model.Player;
 import service.LocaleService;
 import model.SetupStage;
 import model.Territory;
-import service.AttackService;
-import service.EliminationService;
-import service.FortifyService;
-import service.GameFlowService;
-import service.GameLoopService;
 import service.GameSetupService;
 import service.PlayerColor;
 import service.ReinforcementService;
 import service.SetupSimulationService;
-import service.TerritoryAdjacencyService;
 import service.TerritoryAssignmentService;
-import service.TerritoryService;
-import service.WinnerService;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -65,59 +59,31 @@ public class GameMainUI {
     private static final double TERRITORY_LABEL_WIDTH = 63;
     private static final int INITIAL_ARMIES_PER_CLICK = 1;
     private static final int FORTIFY_ARMIES_PER_TRANSFER = 1;
-    private final GameSetupService gameSetupService;
-    private final TerritoryAssignmentService territoryAssignmentService;
+    private final GameController controller;
     private final SetupSimulationService setupSimulationService;
-    private final ReinforcementService reinforcementService;
-    private final GameFlowService gameFlowService;
-    private final TerritoryAdjacencyService territoryAdjacencyService;
-    private final FortifyService fortifyService;
-    private final AttackService attackService;
-    private final GameLoopService gameLoopService;
 
     public GameMainUI() {
-        this(
-                new GameSetupService(),
-                new TerritoryAssignmentService(),
-                new SetupSimulationService(),
-                new ReinforcementService()
-        );
+        this(Main.createGameController(), new SetupSimulationService());
     }
 
-    GameMainUI(
-            GameSetupService injectedGameSetupService,
-            TerritoryAssignmentService injectedTerritoryAssignmentService,
-            SetupSimulationService injectedSetupSimulationService
-    ) {
-        this(
-                injectedGameSetupService,
-                injectedTerritoryAssignmentService,
-                injectedSetupSimulationService,
-                new ReinforcementService()
-        );
+    public GameMainUI(GameController injectedController,
+                      SetupSimulationService simulation) {
+        controller = java.util.Objects.requireNonNull(injectedController);
+        setupSimulationService = java.util.Objects.requireNonNull(simulation);
     }
 
-    GameMainUI(
-            GameSetupService injectedGameSetupService,
-            TerritoryAssignmentService injectedTerritoryAssignmentService,
-            SetupSimulationService injectedSetupSimulationService,
-            ReinforcementService injectedReinforcementService
-    ) {
-        gameSetupService = injectedGameSetupService;
-        territoryAssignmentService = injectedTerritoryAssignmentService;
-        setupSimulationService = injectedSetupSimulationService;
-        reinforcementService = injectedReinforcementService;
-        gameFlowService = new GameFlowService(reinforcementService);
-        territoryAdjacencyService = new TerritoryAdjacencyService();
-        fortifyService = new FortifyService(
-                territoryAdjacencyService,
-                gameFlowService
-        );
-        attackService = new AttackService();
-        gameLoopService = new GameLoopService(
-                new WinnerService(),
-                new EliminationService()
-        );
+    GameMainUI(GameSetupService setup,
+               TerritoryAssignmentService assignment,
+               SetupSimulationService simulation) {
+        this(setup, assignment, simulation, new ReinforcementService());
+    }
+
+    GameMainUI(GameSetupService setup,
+               TerritoryAssignmentService assignment,
+               SetupSimulationService simulation,
+               ReinforcementService reinforcement) {
+        this(Main.createGameController(setup, assignment, reinforcement),
+                simulation);
     }
 
     public Scene createScene(Stage stage,
@@ -467,7 +433,7 @@ public class GameMainUI {
             GameState gameState,
             String territoryName
     ) {
-        return TerritoryService.findTerritoryByName(
+        return controller.findTerritoryByName(
                 gameState, territoryName);
     }
 
@@ -489,11 +455,10 @@ public class GameMainUI {
 
         Player currentPlayer = gameState.getCurrentPlayer();
         if (gameState.getSetupStage() == SetupStage.TERRITORY_SELECTION) {
-            territoryAssignmentService.claimTerritory(
+            controller.claimTerritory(
                     gameState, currentPlayer, territory);
-            if (territoryAssignmentService.isTerritoryDraftComplete(
-                    gameState)) {
-                territoryAssignmentService.completeTerritoryDraft(gameState);
+            if (gameState.getSetupStage()
+                    == SetupStage.INITIAL_ARMY_PLACEMENT) {
                 if (gameUiContext.simulateInitialArmyPlacement) {
                     setupSimulationService.simulateInitialArmyPlacement(
                             gameState);
@@ -507,13 +472,12 @@ public class GameMainUI {
 
         if (gameState.getSetupStage()
                 == SetupStage.INITIAL_ARMY_PLACEMENT) {
-            gameSetupService.placeInitialArmies(
+            controller.placeInitialArmies(
                     gameState,
                     currentPlayer,
                     territory,
                     INITIAL_ARMIES_PER_CLICK);
-            if (gameSetupService.isInitialArmyPlacementComplete(gameState)) {
-                gameSetupService.completeSetup(gameState);
+            if (gameState.getCurrentPhase() == GamePhase.REINFORCEMENT) {
                 applyConfiguredPhaseAutomation(gameState);
             }
         }
@@ -553,9 +517,7 @@ public class GameMainUI {
     }
 
     void prepareFortification(final GameState gameState) {
-        territoryAdjacencyService.initializeTerritoryAdjacency(
-                gameState.getTerritories()
-        );
+        controller.prepareFortification(gameState);
     }
 
     boolean hasFortifyDestination(
@@ -567,7 +529,7 @@ public class GameMainUI {
             return false;
         }
         for (Territory destination : gameState.getTerritories()) {
-            if (fortifyService.canFortify(
+            if (controller.canFortify(
                     gameState,
                     gameState.getCurrentPlayer(),
                     source,
@@ -585,7 +547,7 @@ public class GameMainUI {
             final Territory source,
             final Territory destination
     ) {
-        fortifyService.fortify(
+        controller.fortify(
                 gameState,
                 gameState.getCurrentPlayer(),
                 source,
@@ -607,7 +569,7 @@ public class GameMainUI {
 
         if (gameUiContext.defendingTerritory == null) {
             List<Territory> targets =
-                    attackService.findAttackableTargets(gameState);
+                    controller.findAttackableTargets(gameState);
             if (!targets.contains(territory)) {
                 throw new IllegalArgumentException(
                         "This territory cannot be attacked"
@@ -618,7 +580,7 @@ public class GameMainUI {
         }
 
         List<Territory> sources =
-                attackService.findValidAttackingTerritories(
+                controller.findValidAttackingTerritories(
                         gameState,
                         gameUiContext.defendingTerritory
                 );
@@ -636,8 +598,8 @@ public class GameMainUI {
     ) {
         Territory from = gameUiContext.attackingTerritory;
         Territory to = gameUiContext.defendingTerritory;
-        int attackerDice = attackService.maximumAttackerDice(from);
-        int defenderDice = attackService.maximumDefenderDice(to);
+        int attackerDice = controller.maximumAttackerDice(from);
+        int defenderDice = controller.maximumDefenderDice(to);
         GamePopupView.showAttackConfirmation(
                 gameUiContext.stage,
                 from,
@@ -674,8 +636,8 @@ public class GameMainUI {
     ) {
         Territory from = gameUiContext.attackingTerritory;
         Territory to = gameUiContext.defendingTerritory;
-        int attackerDice = attackService.maximumAttackerDice(from);
-        int defenderDice = attackService.maximumDefenderDice(to);
+        int attackerDice = controller.maximumAttackerDice(from);
+        int defenderDice = controller.maximumDefenderDice(to);
         int diceColumns = Math.max(attackerDice, defenderDice);
 
         Label title = GamePopupView.createTitle(
@@ -736,7 +698,7 @@ public class GameMainUI {
         Territory to = gameUiContext.defendingTerritory;
         Player defender = to.getOwner();
         try {
-            BattleResult result = attackService.executeAttackRound(
+            BattleResult result = controller.executeAttackRound(
                     gameUiContext.gameState,
                     from,
                     to,
@@ -1048,7 +1010,7 @@ public class GameMainUI {
                 && !gameState.isConquestMoveRequired()
                 && gameState.getCurrentPhase() == GamePhase.ATTACK
                 && gameState.getCurrentPlayer() != null
-                && attackService.canAttack(
+                && controller.canAttack(
                         gameState.getCurrentPlayer(),
                         from,
                         to
@@ -1291,13 +1253,9 @@ public class GameMainUI {
             final int armiesToMove,
             final Runnable closeMovementPopup
     ) {
-        attackService.completeConquest(
+        controller.completeConquest(
                 gameUiContext.gameState,
                 armiesToMove
-        );
-        gameLoopService.resolvePostConquestState(
-                defender,
-                gameUiContext.gameState
         );
         closeMovementPopup.run();
         resetAttackSelection(gameUiContext);
@@ -1401,7 +1359,7 @@ public class GameMainUI {
             );
             return;
         }
-        gameFlowService.completeAttackPhase(gameUiContext.gameState);
+        controller.completeAttackPhase(gameUiContext.gameState);
         applyConfiguredPhaseAutomation(gameUiContext.gameState);
         resetAttackSelection(gameUiContext);
     }
@@ -1442,7 +1400,7 @@ public class GameMainUI {
     }
 
     void skipFortificationFromMap(final GameState gameState) {
-        fortifyService.skipFortification(gameState);
+        controller.skipFortification(gameState);
         applyConfiguredPhaseAutomation(gameState);
     }
 
@@ -1451,14 +1409,13 @@ public class GameMainUI {
             final Territory territory
     ) {
         Player currentPlayer = gameState.getCurrentPlayer();
-        reinforcementService.placeReinforcements(
+        controller.placeReinforcements(
                 currentPlayer,
                 territory,
                 INITIAL_ARMIES_PER_CLICK,
                 gameState
         );
-        if (reinforcementService.canCompleteReinforcementPhase(gameState)) {
-            gameFlowService.completeReinforcementPhase(gameState);
+        if (gameState.getCurrentPhase() == GamePhase.ATTACK) {
             applyConfiguredPhaseAutomation(gameState);
         }
     }
@@ -1473,11 +1430,11 @@ public class GameMainUI {
         if (Main.PLAYER_AUTO_SKIPPED_ATTACK_PHASE_FOR_TEST
                 && gameState.getCurrentPhase() == GamePhase.ATTACK
                 && !gameState.isConquestMoveRequired()) {
-            gameFlowService.completeAttackPhase(gameState);
+            controller.completeAttackPhase(gameState);
         }
         if (Main.PLAYER_AUTO_SKIPPED_FORTIFY_PHASE_FOR_TEST
                 && gameState.getCurrentPhase() == GamePhase.FORTIFY) {
-            fortifyService.skipFortification(gameState);
+            controller.skipFortification(gameState);
         }
     }
 
@@ -1681,7 +1638,7 @@ public class GameMainUI {
         }
         Player player = gameState.getCurrentPlayer();
         for (Continent continent : Continent.values()) {
-            if (reinforcementService.controlsContinent(
+            if (controller.controlsContinent(
                     player,
                     continent,
                     gameState
@@ -1809,10 +1766,10 @@ public class GameMainUI {
         }
         if (gameState.getCurrentPhase() == GamePhase.ATTACK) {
             if (defendingTerritory == null) {
-                return attackService.findAttackableTargets(
+                return controller.findAttackableTargets(
                         gameState).contains(territory);
             }
-            return attackService.findValidAttackingTerritories(
+            return controller.findValidAttackingTerritories(
                     gameState,
                     defendingTerritory
             ).contains(territory);
@@ -1821,7 +1778,7 @@ public class GameMainUI {
             if (fortifySourceTerritory == null) {
                 return hasFortifyDestination(gameState, territory);
             }
-            return fortifyService.canFortify(
+            return controller.canFortify(
                     gameState,
                     gameState.getCurrentPlayer(),
                     fortifySourceTerritory,
@@ -2060,3 +2017,4 @@ public class GameMainUI {
         }
     }
 }
+

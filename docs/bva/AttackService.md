@@ -92,3 +92,4 @@
 | completeConquest_rejectsTooManyArmies | Requested armies to move exceed the maximum. | Failed Attack (False) and throw exception. | :white_check_mark: |
 | completeConquest_rejectsTerritoryWithDefendingArmies | The destination territory still has defending armies. | Failed Attack (False) and throw exception. | :white_check_mark: |
 | completeConquest_clearsPendingConquest | A valid conquest move is completed. | Pending conquest is cleared. | :white_check_mark: |
+

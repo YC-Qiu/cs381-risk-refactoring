@@ -24,17 +24,19 @@ public class GameLoopService {
             final GameState gameState,
             final int index) {
         List<Player> turnOrder = gameState.getTurnOrder();
-         boolean foundNextPlayer = false;
-         int nextIndex =  (index + INCREMENTOR) % turnOrder.size();
-         while (!foundNextPlayer) {
-             Player possiblePlayer = turnOrder.get(nextIndex);
-             if (possiblePlayer.getControlledTerritories().isEmpty()) {
-                 nextIndex = (nextIndex + INCREMENTOR) % turnOrder.size();
-             } else {
-                 foundNextPlayer = true;
-             }
-         }
-         return turnOrder.get(nextIndex);
+        if (index < 0) {
+            throw new IllegalStateException(
+                    "Current player is not in turn order");
+        }
+        for (int offset = 1; offset <= turnOrder.size(); offset++) {
+            Player candidate = turnOrder.get(
+                    (index + offset) % turnOrder.size());
+            if (gameState.getActivePlayers().contains(candidate)
+                    && !candidate.getControlledTerritories().isEmpty()) {
+                return candidate;
+            }
+        }
+        throw new IllegalStateException("No player has territories");
     }
 
     /**
@@ -52,14 +54,16 @@ public class GameLoopService {
      * - if a player has one the game
      */
     public final void resolveEndOfTurn(final GameState gameState) {
+        new GameFlowService().requirePhase(gameState, GamePhase.FORTIFY);
         if (hasPlayerWon(gameState)) {
             return;
         }
         Player currentPlayer = gameState.getCurrentPlayer();
         int currentIndex = gameState.getTurnOrder().indexOf(currentPlayer);
         Player nextPlayer = determineNextPlayer(gameState, currentIndex);
-        gameState.setCurrentPlayer(nextPlayer);
-        gameState.setCurrentPhase(GamePhase.REINFORCEMENT);
+        int armies = new ReinforcementService()
+                .calculateTotalReinforcements(nextPlayer, gameState);
+        gameState.beginReinforcement(nextPlayer, armies);
 
     }
 
@@ -78,3 +82,4 @@ public class GameLoopService {
         boolean result2 = hasPlayerWon(gameState);
     }
 }
+

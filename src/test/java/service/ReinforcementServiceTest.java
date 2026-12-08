@@ -1103,6 +1103,8 @@ public class ReinforcementServiceTest {
         player2.setControlledTerritories(controlledTerritories2);
         gameState.setCurrentPlayer(player2);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
+        gameState.setTurnOrder(List.of(gameState.getCurrentPlayer()));
+        gameState.setActivePlayers(List.of(gameState.getCurrentPlayer()));
         rs.startReinforcementPhase(gameState);
 
         assertEquals(5, player2.getRemainingArmiesToPlace());
@@ -1151,6 +1153,8 @@ public class ReinforcementServiceTest {
         player2.setControlledTerritories(controlledTerritories2);
         gameState.setCurrentPlayer(player2);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
+        gameState.setTurnOrder(List.of(gameState.getCurrentPlayer()));
+        gameState.setActivePlayers(List.of(gameState.getCurrentPlayer()));
         rs.startReinforcementPhase(gameState);
         assertEquals(5, player2.getRemainingArmiesToPlace());
         assertEquals(GamePhase.REINFORCEMENT, gameState.getCurrentPhase());
@@ -1174,6 +1178,8 @@ public class ReinforcementServiceTest {
         );
         gameState.setCurrentPlayer(player);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
+        gameState.setTurnOrder(List.of(gameState.getCurrentPlayer()));
+        gameState.setActivePlayers(List.of(gameState.getCurrentPlayer()));
 
         rs.startReinforcementPhase(gameState);
         player.setRemainingArmiesToPlace(0);
@@ -1215,6 +1221,8 @@ public class ReinforcementServiceTest {
         );
         firstGame.setCurrentPlayer(firstPlayer);
         firstGame.setCurrentPhase(GamePhase.FORTIFY);
+        firstGame.setTurnOrder(List.of(firstGame.getCurrentPlayer()));
+        firstGame.setActivePlayers(List.of(firstGame.getCurrentPlayer()));
         GameState secondGame = new GameState();
         Player secondPlayer = new Player(
                 2,
@@ -1225,6 +1233,8 @@ public class ReinforcementServiceTest {
         );
         secondGame.setCurrentPlayer(secondPlayer);
         secondGame.setCurrentPhase(GamePhase.FORTIFY);
+        secondGame.setTurnOrder(List.of(secondGame.getCurrentPlayer()));
+        secondGame.setActivePlayers(List.of(secondGame.getCurrentPlayer()));
 
         rs.startReinforcementPhase(firstGame);
         rs.startReinforcementPhase(secondGame);
@@ -1699,3 +1709,4 @@ public class ReinforcementServiceTest {
         assertTrue(result);
     }
 }
+

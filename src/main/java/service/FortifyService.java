@@ -56,6 +56,7 @@ public final class FortifyService {
             return false;
         }
 
+        prepareBoard(gameState);
         return adjacencyService.areConnectedThroughOwnedTerritories(
                 player,
                 source,
@@ -86,7 +87,13 @@ public final class FortifyService {
         destination.setArmyCount(destination.getArmyCount() + armiesToMove);
     }
 
+    public void prepareBoard(final GameState gameState) {
+        adjacencyService.initializeTerritoryAdjacency(
+                gameState.getTerritories());
+    }
+
     public void skipFortification(final GameState gameState) {
         gameFlowService.completeFortifyPhase(gameState);
     }
 }
+

@@ -101,3 +101,4 @@ final class WinnerView {
         root.getChildren().add(backgroundView);
     }
 }
+

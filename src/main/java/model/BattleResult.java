@@ -52,3 +52,4 @@ public class BattleResult {
         return defenderRolls;
     }
 }
+

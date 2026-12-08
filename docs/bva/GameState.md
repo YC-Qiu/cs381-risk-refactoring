@@ -9,3 +9,4 @@
 | TC3_gameFinishedSetterAndGetter_roundTripBooleanStates  | new GameState(), then setGameFinished(true) and setGameFinished(false) | getGameFinished returns false by default, then true, then false again | :white_check_mark: |
 | TC4_setPendingConquest_rejectsNullValue | setPendingConquest(null) | NullPointerException | :white_check_mark: |
 
+

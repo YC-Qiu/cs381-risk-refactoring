@@ -22,6 +22,17 @@ import service.SetupSimulationService;
 import service.TerritoryAssignmentService;
 
 import java.net.URL;
+import java.util.Random;
+import controller.GameController;
+import service.AttackService;
+import service.DiceService;
+import service.EliminationService;
+import service.FortifyService;
+import service.GameFlowService;
+import service.GameLoopService;
+import service.ReinforcementService;
+import service.TerritoryAdjacencyService;
+import service.WinnerService;
 
 public class Main extends Application {
 
@@ -48,6 +59,28 @@ public class Main extends Application {
             "/ui/styles/buttons.css";
     private final SetupSimulationService setupSimulationService =
             new SetupSimulationService();
+    private final GameController controller = createGameController();
+
+    static GameController createGameController() {
+        ReinforcementService reinforcement = new ReinforcementService();
+        return createGameController(
+                new GameSetupService(new Random(), reinforcement),
+                new TerritoryAssignmentService(), reinforcement);
+    }
+
+    static GameController createGameController(
+            GameSetupService setup,
+            TerritoryAssignmentService assignment,
+            ReinforcementService reinforcement) {
+        TerritoryAdjacencyService adjacency = new TerritoryAdjacencyService();
+        GameFlowService flow = new GameFlowService(reinforcement);
+        return new GameController(setup, assignment, reinforcement, flow,
+                new AttackService(adjacency,
+                        new DiceService(new Random())),
+                new FortifyService(adjacency, flow),
+                new GameLoopService(new WinnerService(),
+                        new EliminationService()));
+    }
 
     @Override
     public void start(Stage stage) {
@@ -143,9 +176,7 @@ public class Main extends Application {
 
     private Scene createGameScene(Stage stage, GameState gameState) {
         return new GameMainUI(
-                new GameSetupService(),
-                new TerritoryAssignmentService(),
-                setupSimulationService
+                controller, setupSimulationService
         ).createScene(
                 stage,
                 () -> createMainMenuScene(stage),
@@ -155,7 +186,7 @@ public class Main extends Application {
     }
 
     private Scene createPlayerSetupScene(Stage stage) {
-        return new PlayerSetupUI().createScene(
+        return new PlayerSetupUI(controller).createScene(
                 stage,
                 () -> createMainMenuScene(stage),
                 gameState -> startGame(stage, gameState)
@@ -230,3 +261,4 @@ public class Main extends Application {
     }
 
 }
+

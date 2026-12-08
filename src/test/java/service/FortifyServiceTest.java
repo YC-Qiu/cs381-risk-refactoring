@@ -373,3 +373,4 @@ public final class FortifyServiceTest {
         return territory;
     }
 }
+

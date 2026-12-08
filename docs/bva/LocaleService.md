@@ -15,3 +15,4 @@
 | T9_PrivateConstructorThrowsUnsupportedOperationException | The utility class constructor is accessed reflectively. | The constructor should throw `UnsupportedOperationException`.                    | :white_check_mark: |
 | T10_GetLanguageThrowsWhenLocaleIsUnknown | The active locale is forced to a value not mapped by the enum.                  | The system should throw `IllegalStateException`.                                 | :white_check_mark: |
 
+

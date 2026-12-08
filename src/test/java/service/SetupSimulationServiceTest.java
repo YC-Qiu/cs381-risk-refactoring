@@ -385,3 +385,4 @@ public final class SetupSimulationServiceTest {
                 .collect(Collectors.toList());
     }
 }
+

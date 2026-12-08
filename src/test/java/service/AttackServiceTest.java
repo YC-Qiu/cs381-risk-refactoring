@@ -1205,7 +1205,7 @@ public class AttackServiceTest {
                 2,
                 new int[]{}
         );
-        scenario.gameState.setGameFinished(true);
+        scenario.gameState.finishGame(scenario.gameState.getCurrentPlayer());
 
         assertThrows(
                 IllegalStateException.class,
@@ -1408,6 +1408,9 @@ public class AttackServiceTest {
                 Continent.NORTH_AMERICA
         );
         scenario.defender.addControlledTerritory(secondDefendingTerritory);
+        scenario.gameState.setTerritories(List.of(
+                scenario.attackingTerritory, scenario.defendingTerritory,
+                secondDefendingTerritory));
 
         scenario.attackService.executeAttackRound(
                 scenario.gameState,
@@ -1606,7 +1609,7 @@ public class AttackServiceTest {
     @Test
     void canCompleteConquest_rejectsFinishedGame() {
         AttackScenario scenario = createPendingConquestScenario();
-        scenario.gameState.setGameFinished(true);
+        scenario.gameState.finishGame(scenario.gameState.getCurrentPlayer());
 
         assertFalse(scenario.attackService.canCompleteConquest(
                 scenario.gameState,
@@ -1703,7 +1706,8 @@ public class AttackServiceTest {
 
         GameState gameState = new GameState();
         gameState.setCurrentPlayer(attacker);
-        gameState.setCurrentPhase(phase);
+        gameState.setCurrentPhase(phase == GamePhase.ENDGAME
+                ? GamePhase.ATTACK : phase);
         gameState.setPlayers(List.of(attacker, defender));
         gameState.setActivePlayers(List.of(attacker, defender));
         gameState.setTurnOrder(List.of(attacker, defender));
@@ -1711,6 +1715,9 @@ public class AttackServiceTest {
                 attackingTerritory,
                 defendingTerritory
         ));
+        if (phase == GamePhase.ENDGAME) {
+            gameState.finishGame(gameState.getCurrentPlayer());
+        }
         AttackService attackService = new AttackService(
                 new TerritoryAdjacencyService(),
                 new DiceService(random)
@@ -1755,3 +1762,4 @@ public class AttackServiceTest {
     }
 
 }
+

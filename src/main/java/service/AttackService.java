@@ -18,7 +18,7 @@ public class AttackService {
     private static final Integer MAX_NUM_ATTACK = 3;
     private static final Integer MAX_NUM_DEFEND = 2;
     private final TerritoryAdjacencyService adjacencyService;
-    private final DiceService diceService;
+    private final DiceRoller diceService;
 
     public AttackService() {
         this(
@@ -29,7 +29,7 @@ public class AttackService {
 
     public AttackService(
             final TerritoryAdjacencyService inAdjacencyService,
-            final DiceService inDiceService
+            final DiceRoller inDiceService
     ) {
         this.adjacencyService = inAdjacencyService;
         this.diceService = inDiceService;
@@ -170,6 +170,12 @@ public class AttackService {
         }
 
         Player attacker = requireCurrentPlayer(gameState);
+        if (!gameState.getTerritories().contains(attackingTerritory)
+                || !gameState.getTerritories().contains(defendingTerritory)
+                || defendingTerritory.getOwner() == null) {
+            throw new IllegalArgumentException(
+                    "Both territories must be on the board");
+        }
 
         BattleResult result = resolveBattleRound(
                 attacker,
@@ -300,7 +306,7 @@ public class AttackService {
 
     private void validateAttackerDiceOnMaxArmies(
             final int attackerDice) {
-        if (attackerDice > MAX_NUM_ATTACK) {
+        if (attackerDice < 1 || attackerDice > MAX_NUM_ATTACK) {
             throw new IllegalArgumentException(
                     "The attacker may role at most " + MAX_NUM_ATTACK
                             + " dice. " + attackerDice
@@ -324,7 +330,7 @@ public class AttackService {
 
     private void validateDefenderDiceOnMaxArmies(
             final int defenderDice) {
-        if (defenderDice > MAX_NUM_DEFEND) {
+        if (defenderDice < 1 || defenderDice > MAX_NUM_DEFEND) {
             throw new IllegalArgumentException(
                     "The defender may role at most " + MAX_NUM_DEFEND
                             + " dice. " + defenderDice
@@ -341,3 +347,4 @@ public class AttackService {
     }
 
 }
+

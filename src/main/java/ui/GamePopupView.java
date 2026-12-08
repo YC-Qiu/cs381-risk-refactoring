@@ -415,3 +415,4 @@ final class GamePopupView {
         popupStage.show();
     }
 }
+

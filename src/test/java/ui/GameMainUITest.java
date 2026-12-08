@@ -564,15 +564,12 @@ class GameMainUITest {
     @Test
     void completedGameRequestsWinnerScreen() {
         GameState gameState = createAttackGame();
-        gameState.setCurrentPhase(GamePhase.ENDGAME);
-        gameState.setGameFinished(true);
-        gameState.setWinner(gameState.getCurrentPlayer());
+        gameState.finishGame(gameState.getCurrentPlayer());
 
         assertTrue(gameMainUI.shouldShowWinnerScreen(gameState));
 
-        gameState.setGameFinished(false);
 
-        assertFalse(gameMainUI.shouldShowWinnerScreen(gameState));
+        assertFalse(gameMainUI.shouldShowWinnerScreen(createAttackGame()));
     }
 
     @Test
@@ -783,3 +780,4 @@ class GameMainUITest {
         return GamePhase.REINFORCEMENT;
     }
 }
+

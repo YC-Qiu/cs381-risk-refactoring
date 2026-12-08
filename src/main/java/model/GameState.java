@@ -52,6 +52,10 @@ public class GameState {
     }
 
     public final void setCurrentPlayer(final Player newCurrentPlayer) {
+        if (gameFinished) {
+            throw new IllegalStateException(
+                    "A finished game cannot change turns");
+        }
         this.currentPlayer = newCurrentPlayer;
     }
 
@@ -60,6 +64,9 @@ public class GameState {
     }
 
     public final void setCurrentPhase(final GamePhase newCurrentPhase) {
+        if (newCurrentPhase == GamePhase.ENDGAME || gameFinished) {
+            throw new IllegalStateException("Use finishGame to enter endgame");
+        }
         this.currentPhase = newCurrentPhase;
     }
 
@@ -79,16 +86,45 @@ public class GameState {
         this.activePlayers = List.copyOf(newActivePlayers);
     }
 
-    public final void setGameFinished(final boolean gameEnd) {
-        this.gameFinished = gameEnd;
-    }
 
     public final boolean getGameFinished() {
         return gameFinished;
     }
 
-    public final void setWinner(final Player player) {
-        this.winner = player;
+    /**
+     * Records all endgame fields together after the service decides victory.
+     */
+    public final void finishGame(final Player winningPlayer) {
+        if (winningPlayer == null || !activePlayers.contains(winningPlayer)) {
+            throw new IllegalArgumentException(
+                    "Winner must be an active player");
+        }
+        if (gameFinished && winner != winningPlayer) {
+            throw new IllegalStateException(
+                    "A finished game's winner cannot change");
+        }
+        winner = winningPlayer;
+        gameFinished = true;
+        currentPhase = GamePhase.ENDGAME;
+        pendingConquest = null;
+    }
+
+    /** Commits the next player, phase, and allocation only after validation. */
+    public final void beginReinforcement(
+            final Player player, final int armies) {
+        if (gameFinished || (currentPhase != GamePhase.SETUP
+                && currentPhase != GamePhase.FORTIFY)) {
+            throw new IllegalStateException("Cannot begin reinforcement now");
+        }
+        if (player == null || !turnOrder.contains(player)
+                || !activePlayers.contains(player) || armies < 0
+                || pendingConquest != null) {
+            throw new IllegalArgumentException("Invalid turn state");
+        }
+        player.setRemainingArmiesToPlace(armies);
+        currentPlayer = player;
+        currentPhase = GamePhase.REINFORCEMENT;
+        setupStage = SetupStage.COMPLETE;
     }
 
     public final Player getWinner() {
@@ -116,5 +152,6 @@ public class GameState {
         pendingConquest = null;
     }
 }
+
 
 

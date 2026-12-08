@@ -187,3 +187,4 @@ public final class InitialArmyPlacementTest {
         assertTrue(service.isInitialArmyPlacementComplete(gameState));
     }
 }
+

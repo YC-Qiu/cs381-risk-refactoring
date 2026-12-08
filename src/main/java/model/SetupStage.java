@@ -5,3 +5,4 @@ public enum SetupStage {
     INITIAL_ARMY_PLACEMENT,
     COMPLETE
 }
+

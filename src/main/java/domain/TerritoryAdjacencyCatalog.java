@@ -267,3 +267,4 @@ public final class TerritoryAdjacencyCatalog {
     private TerritoryAdjacencyCatalog() {
     }
 }
+

@@ -1,0 +1,87 @@
+@startuml
+title Risk: initial design (selected responsibilities)
+skinparam classAttributeIconSize 0
+hide empty members
+package ui {
+  class Main
+  class PlayerSetupUI
+  class GameMainUI
+}
+package service {
+  class GameSetupService
+  class TerritoryAssignmentService
+  class ReinforcementService
+  class GameFlowService
+  class AttackService {
+    -diceService : DiceService
+    +executeAttackRound(state, from, to, aDice, dDice)
+    +completeConquest(state, armies)
+  }
+  class DiceService {
+    +multiRollDice(numberOfRolls) : List<Integer>
+  }
+  class FortifyService
+  class TerritoryAdjacencyService
+  class GameLoopService
+  class WinnerService
+  class EliminationService
+  class TerritoryService
+}
+package model {
+  class GameState {
+    -currentPlayer : Player
+    -currentPhase : GamePhase
+    -winner : Player
+    -gameFinished : boolean
+    +setCurrentPlayer(player)
+    +setCurrentPhase(phase)
+    +setWinner(player)
+    +setGameFinished(finished)
+  }
+  class Player
+  class Territory
+  class PendingConquest
+  class BattleResult
+  enum GamePhase
+}
+Main ..> PlayerSetupUI : creates
+Main ..> GameMainUI : creates
+PlayerSetupUI --> GameSetupService
+GameMainUI --> GameSetupService
+GameMainUI --> TerritoryAssignmentService
+GameMainUI --> ReinforcementService
+GameMainUI --> GameFlowService
+GameMainUI --> AttackService
+GameMainUI --> FortifyService
+GameMainUI --> TerritoryAdjacencyService
+GameMainUI --> GameLoopService
+GameMainUI ..> TerritoryService
+GameMainUI ..> GameState : reads / coordinates updates
+GameSetupService --> ReinforcementService
+GameFlowService --> ReinforcementService
+AttackService --> DiceService
+AttackService --> TerritoryAdjacencyService
+AttackService ..> TerritoryService
+AttackService ..> BattleResult
+AttackService ..> PendingConquest
+FortifyService --> TerritoryAdjacencyService
+FortifyService --> GameFlowService
+GameLoopService --> WinnerService
+GameLoopService --> EliminationService
+WinnerService ..> GameState : separate setters
+GameFlowService ..> GameState : separate setters
+GameState "1" --> "2..6" Player : players / turn order
+GameState "1" --> "42" Territory : board
+GameState "1" --> "0..1" PendingConquest
+GameState --> GamePhase
+Player "0..1" -- "0..42" Territory : ownership
+PendingConquest --> Territory : source / destination
+note bottom of GameMainUI
+  Also owns presentation, animation and popup logic.
+  Gameplay service composition occurs in this view.
+end note
+note bottom of GameState
+  Focused diagram: getters, catalogs and presentation
+  helpers are omitted. Edges show the refactoring scope.
+end note
+@enduml

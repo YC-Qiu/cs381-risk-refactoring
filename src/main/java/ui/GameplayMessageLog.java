@@ -31,3 +31,4 @@ final class GameplayMessageLog {
         return new ArrayList<>(messages);
     }
 }
+

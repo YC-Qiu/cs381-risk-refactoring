@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.GameState;
 import service.GameSetupService;
+import controller.GameController;
 import service.LocaleService;
 import service.PlayerColor;
 
@@ -35,14 +36,20 @@ public class PlayerSetupUI {
     private static final double POPUP_HEIGHT = 448;
     private static final String BUTTON_STYLESHEET =
             "/ui/styles/buttons.css";
-    private final GameSetupService gameSetupService;
+    private final GameController controller;
 
     public PlayerSetupUI() {
-        this(new GameSetupService());
+        this(Main.createGameController());
     }
 
-    PlayerSetupUI(GameSetupService gameSetupService) {
-        this.gameSetupService = gameSetupService;
+    public PlayerSetupUI(GameController injectedController) {
+        controller = java.util.Objects.requireNonNull(injectedController);
+    }
+
+    PlayerSetupUI(GameSetupService setup) {
+        this(Main.createGameController(setup,
+                new service.TerritoryAssignmentService(),
+                new service.ReinforcementService()));
     }
 
     public Scene createScene(Stage stage,
@@ -127,7 +134,7 @@ public class PlayerSetupUI {
 
         startButton.setOnAction(event -> {
             try {
-                GameState gameState = gameSetupService.setupOrchestration(
+                GameState gameState = controller.createNewGame(
                         selection.getNames(),
                         selection.getColors());
                 startGameAction.accept(gameState);
@@ -369,3 +376,4 @@ public class PlayerSetupUI {
                 + " -fx-padding: 10 22;";
     }
 }
+

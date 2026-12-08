@@ -9,3 +9,4 @@
 | T4_multiRollLessThan1 | multiRollDice is called with a roll count of less than 1 (in this case, 0). | An execption is thrown. It is not premitted to roll a non postive number of times. | :white_check_mark:                                             |
 | T5_multiRollSingleRoll | multiRollDice is called with a roll count of 1.                                                                                                                 | An integer array of length 1 is returned with expected values. | :white_check_mark:   |
 
+

@@ -1,10 +1,14 @@
-![Gradle Build](https://github.com/nu-cs-sqe/course-project-20252603-team-13-20252603/actions/workflows/main.yml/badge.svg)
-[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=23624986)
+# Risk Game Refactoring — CS381 Final Project
 
-# Risk Game
+Individual refactoring by Yucheng Qiu, based on Team 13’s Software Quality Engineering Risk project.
 
-A JavaFX desktop implementation of the board game **Risk**, developed by Team
-13 for Northwestern University's Software Quality Engineering course.
+Original repository: https://github.com/nu-cs-sqe/course-project-20252603-team-13-20252603
+
+Baseline: 8b081cdbbea0bd10b669f559608678cb08d214f8. Original team authorship is retained; the CS381 changes introduce a gameplay controller, grouped state transitions, a dice interface, and 14 regression tests.
+
+- [Final report](docs/final-submission/Final_Report.md)
+- [Initial PlantUML](docs/final-submission/before.puml) and [refactored PlantUML](docs/final-submission/after.puml)
+- [Verification and manual walkthrough](docs/final-submission/VERIFICATION.md)
 
 ## Current Features
 
@@ -53,11 +57,11 @@ The application opens at a fixed minimum window size of 1280 by 720.
 
 ### Development Simulation Switches
 
-The current entry point has several setup and phase simulation switches enabled
-for development and UI testing. As a result, selecting **Start Game** currently
-creates a default two-player game, completes territory selection and initial
-army placement automatically, automates reinforcement, and skips the attack
-phase.
+All setup and phase simulation switches in `src/main/java/ui/Main.java` are
+disabled by default. Start Game opens manual player setup, followed by territory
+selection, initial placement, reinforcement, attack, and fortification. The
+`PLAYER_*_SIMULATION_FOR_TEST` and `PLAYER_AUTO_SKIPPED_*_FOR_TEST` constants
+are development aids; leave them `false` for the submission walkthrough.
 
 The switches are defined at the top of
 [`src/main/java/ui/Main.java`](src/main/java/ui/Main.java). Set the

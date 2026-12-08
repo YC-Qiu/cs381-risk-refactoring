@@ -159,3 +159,4 @@ Luke Wejman
 YC Qiu
 1. [Done]: Implement the main menu, pop up windows UI, and upload art elements.
 2. [in-progress]: Other UI elements [other](https://github.com/nu-cs-sqe/course-project-20252603-team-13-20252603/tree/GUI-features)
+

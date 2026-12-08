@@ -36,3 +36,4 @@
 | TC11_shouldAllowPlayerToSkipFortify                          | Player 1 owns dest with 5 armies,  owns src with 1 army, both adjacent, player choose to skip fortify          | All initial conditions stay the same                                                                  | :white_check_mark:   |
 | TC12_shouldPassTurnToNextPlayerAfterFortify                  | 2 Players, each own two adjacent territiories, player 1 moves 2 armies from their src to dest                  | After movement, currentPlayer in GameState is changed to Player 2                                     | :white_check_mark:   |
 | TC13_shouldPassTurnToNextPlayerAfterSkipFortify              | 2 Players, each own two adjacent territiories, player elects to skip fortification                             | All initial conditions stay the same, except for GameState current player getting changed to player 2 | :white_check_mark:   |
+

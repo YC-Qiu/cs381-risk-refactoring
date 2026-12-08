@@ -49,3 +49,4 @@ public final class PlayerSelection {
         return List.copyOf(playersByColor.keySet());
     }
 }
+

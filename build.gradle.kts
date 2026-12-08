@@ -158,8 +158,8 @@ tasks.jacocoTestReport {
 }
 
 pitest {
-    targetClasses = setOf("domain.*", "model.*", "service.*")
-    targetTests = setOf("domain.*", "model.*", "service.*")
+    targetClasses = setOf("domain.*", "model.*", "service.*", "controller.*")
+    targetTests = setOf("domain.*", "model.*", "service.*", "controller.*")
     excludedClasses = setOf("ui.*", "module-info")
     junit5PluginVersion = "1.2.1"
     pitestVersion = "1.15.0" //not needed when a default PIT version should be used

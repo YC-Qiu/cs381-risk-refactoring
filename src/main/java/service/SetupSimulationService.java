@@ -123,3 +123,4 @@ public final class SetupSimulationService {
         gameFlowService.completeReinforcementPhase(gameState);
     }
 }
+

@@ -25,3 +25,4 @@
 | TC14_removeControlledTerritory_removesExistingTerritory  | removeControlledTerritory(existing Territory) | territory removed, count decreases | :white_check_mark: |
 | TC15_removeControlledTerritory_missingTerritory  | removeControlledTerritory(Territory not controlled by player) | list unchanged, count unchanged | :x: |
 | TC16_removeControlledTerritory_fromEmptyList  | removeControlledTerritory(valid Territory) when player controls no territories | list remains empty, count remains 0 | :x: |
+

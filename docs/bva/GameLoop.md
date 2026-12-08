@@ -12,3 +12,4 @@
 | TC6_shouldPassTurnOnlyWhenGameHasNotEnded_Ex2                       | Three active players; currentPlayer = player2; game not finished.                      | Turn passes to player3; activePlayers unchanged.                                   | :white_check_mark:     |
 | TC7_shouldPassTurnOnlyWhenGameHasNotEnded_Ex3                       | Three active players; currentPlayer = player3; game not finished.                      | Turn wraps around to player1; activePlayers unchanged.                             | :white_check_mark:     |
 | TC8_shouldSkipEmptyPlayersWhenAdvancingTurn                         | Three players in turn order, but the next player has no territories.                   | Turn skips the empty player and advances to the next occupied player.              | :white_check_mark:     |
+

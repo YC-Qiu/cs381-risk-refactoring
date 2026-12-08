@@ -63,16 +63,16 @@ public class GameStateTest {
     }
 
     @Test
-    void gameFinishedSetterAndGetter_roundTripBooleanStates() {
+    void finishGame_recordsWinnerPhaseAndCompletionTogether() {
         GameState gameState = new GameState();
-
+        Player winner = new Player(1, "A", service.PlayerColor.RED,
+                0, new java.util.ArrayList<>());
+        gameState.setActivePlayers(List.of(winner));
         assertFalse(gameState.getGameFinished());
-
-        gameState.setGameFinished(true);
+        gameState.finishGame(winner);
         assertTrue(gameState.getGameFinished());
-
-        gameState.setGameFinished(false);
-        assertFalse(gameState.getGameFinished());
+        assertSame(winner, gameState.getWinner());
+        assertEquals(GamePhase.ENDGAME, gameState.getCurrentPhase());
     }
 
     @Test
@@ -86,3 +86,4 @@ public class GameStateTest {
         assertNotNull(exception);
     }
 }
+

@@ -245,9 +245,9 @@ public class GameSetupService {
                 .orElseThrow(() -> new IllegalStateException(
                         "Setup requires an active player in the turn order"
                 ));
-        gameState.setCurrentPlayer(firstActivePlayer);
-        gameState.setSetupStage(SetupStage.COMPLETE);
-        reinforcementService.startReinforcementPhase(gameState);
+        int armies = reinforcementService.calculateTotalReinforcements(
+                firstActivePlayer, gameState);
+        gameState.beginReinforcement(firstActivePlayer, armies);
     }
 
     public final GameState createNewGame(
@@ -271,3 +271,4 @@ public class GameSetupService {
         return createNewGame(preNames, colors);
     }
 }
+

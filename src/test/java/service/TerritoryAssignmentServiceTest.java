@@ -1624,3 +1624,4 @@ public class TerritoryAssignmentServiceTest {
         }
     }
 }
+

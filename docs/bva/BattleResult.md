@@ -19,3 +19,4 @@
 |              | State of the System | Expected output | Implemented?              |
 |--------------|---------------------|-----------------|---------------------------|
 | TC5_getDefenderLosses_returnsConstructorValue  | BattleResult created with defender losses 2 | returns 2 | :white_check_mark: |
+

@@ -83,3 +83,4 @@
 |------------------------------------------|------------------------------------------|-----------------------------------------------|------------------------|
 | TC7: Returns false while armies remain   | Player has >0 remaining armies           | false                                         | :white_check_mark:     |
 | TC8: Returns true when all armies placed | Player has 0 remaining armies            | true                                          | :white_check_mark:     |
+

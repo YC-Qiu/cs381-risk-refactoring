@@ -42,3 +42,4 @@
 |                                              | State of the System                                                   | Expected output                                                   | Implemented?       |
 |----------------------------------------------|-----------------------------------------------------------------------|-------------------------------------------------------------------|--------------------|
 | TC1: Seeded simulation is deterministic      | Two full setup runs use the same `Random` seed                        | Owner names and army counts match across both runs                | :white_check_mark: |
+

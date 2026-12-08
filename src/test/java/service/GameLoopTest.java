@@ -24,7 +24,6 @@ public class GameLoopTest {
         WinnerService ws = new WinnerService();
         GameLoopService gls = new GameLoopService(ws, es);
         GameState gameState = new GameState();
-        gameState.setGameFinished(false);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
         List<Territory> controlledT1 = Collections.nCopies(28, new Territory());
         List<Territory> controlledT2 = Collections.nCopies(14, new Territory());
@@ -46,7 +45,6 @@ public class GameLoopTest {
         WinnerService ws = new WinnerService();
         GameLoopService gls = new GameLoopService(ws, es);
         GameState gameState = new GameState();
-        gameState.setGameFinished(false);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
         List<Territory> controlledT1 = Collections.nCopies(28, new Territory());
         List<Territory> controlledT2 = Collections.nCopies(14, new Territory());
@@ -72,7 +70,6 @@ public class GameLoopTest {
         WinnerService ws = new WinnerService();
         GameLoopService gls = new GameLoopService(ws, es);
         GameState gameState = new GameState();
-        gameState.setGameFinished(false);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
         List<Territory> controlledT1 = Collections.nCopies(42, new Territory());
         List<Territory> controlledT2 = Collections.nCopies(0, new Territory());
@@ -96,7 +93,6 @@ public class GameLoopTest {
         WinnerService ws = new WinnerService();
         GameLoopService gls = new GameLoopService(ws, es);
         GameState gameState = new GameState();
-        gameState.setGameFinished(false);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
         List<Territory> controlledT1 = Collections.nCopies(42, new Territory());
         Player player1 = new Player(1, "A", PlayerColor.BLUE, 9, controlledT1);
@@ -116,7 +112,6 @@ public class GameLoopTest {
         WinnerService ws = new WinnerService();
         GameLoopService gls = new GameLoopService(ws, es);
         GameState gameState = new GameState();
-        gameState.setGameFinished(false);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
         List<Territory> controlledT1 = Collections.nCopies(14, new Territory());
         List<Territory> controlledT2 = Collections.nCopies(14, new Territory());
@@ -143,7 +138,6 @@ public class GameLoopTest {
         WinnerService ws = new WinnerService();
         GameLoopService gls = new GameLoopService(ws, es);
         GameState gameState = new GameState();
-        gameState.setGameFinished(false);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
         List<Territory> controlledT1 = Collections.nCopies(14, new Territory());
         List<Territory> controlledT2 = Collections.nCopies(14, new Territory());
@@ -170,7 +164,6 @@ public class GameLoopTest {
         WinnerService ws = new WinnerService();
         GameLoopService gls = new GameLoopService(ws, es);
         GameState gameState = new GameState();
-        gameState.setGameFinished(false);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
         List<Territory> controlledT1 = Collections.nCopies(14, new Territory());
         List<Territory> controlledT2 = Collections.nCopies(14, new Territory());
@@ -197,7 +190,6 @@ public class GameLoopTest {
         WinnerService ws = new WinnerService();
         GameLoopService gls = new GameLoopService(ws, es);
         GameState gameState = new GameState();
-        gameState.setGameFinished(false);
         gameState.setCurrentPhase(GamePhase.FORTIFY);
         List<Territory> controlledT1 = Collections.nCopies(14, new Territory());
         List<Territory> controlledT2 = Collections.emptyList();
@@ -245,3 +237,4 @@ public class GameLoopTest {
     // void TC8_shouldIntegrateFortifyEliminationAndWinConditionCorrectly() {}
 
 }
+

@@ -298,3 +298,4 @@
 - The winner is declared.
 - The game is ended.
 - No further player actions are allowed.
+

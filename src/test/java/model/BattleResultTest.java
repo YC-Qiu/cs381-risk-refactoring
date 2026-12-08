@@ -75,3 +75,4 @@ public class BattleResultTest {
                 () -> new BattleResult(0, -1));
     }
 }
+

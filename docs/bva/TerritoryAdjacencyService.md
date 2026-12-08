@@ -48,3 +48,4 @@
 | TC12_findByName_found  | list contains named territory (Alaska) | returns matching Territory with correct continent | :white_check_mark: |
 | TC13_findByName_missingName  | name not present in list | throws IllegalArgumentException | :white_check_mark: |
 
+

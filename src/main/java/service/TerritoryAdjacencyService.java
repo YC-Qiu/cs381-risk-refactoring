@@ -122,3 +122,4 @@ public class TerritoryAdjacencyService {
         throw new IllegalArgumentException("territory not found: " + name);
     }
 }
+

@@ -79,6 +79,9 @@ public final class GameFlowService {
 
     public void completeAttackPhase(final GameState gameState) {
         requirePhase(gameState, GamePhase.ATTACK);
+        if (gameState.isConquestMoveRequired()) {
+            throw new IllegalStateException("Complete the conquest move first");
+        }
         gameState.setCurrentPhase(GamePhase.FORTIFY);
     }
 
@@ -87,8 +90,11 @@ public final class GameFlowService {
     }
 
     public void endTurn(final GameState gameState) {
-        gameState.setCurrentPlayer(findNextActivePlayer(gameState));
-        beginTurn(gameState);
+        requirePhase(gameState, GamePhase.FORTIFY);
+        Player nextPlayer = findNextActivePlayer(gameState);
+        int armies = reinforcementService.calculateTotalReinforcements(
+                nextPlayer, gameState);
+        gameState.beginReinforcement(nextPlayer, armies);
     }
 
     public Player findNextActivePlayer(final GameState gameState) {
@@ -123,3 +129,4 @@ public final class GameFlowService {
         );
     }
 }
+

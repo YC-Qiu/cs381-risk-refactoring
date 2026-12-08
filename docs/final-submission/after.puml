@@ -1,0 +1,117 @@
+@startuml
+title Risk: refactored design (selected responsibilities)
+skinparam classAttributeIconSize 0
+hide empty members
+package ui {
+  class Main {
+    {static} ~createGameController() : GameController
+  }
+  class PlayerSetupUI
+  class GameMainUI
+}
+package controller {
+  class GameController {
+    +createNewGame(names, colors) : GameState
+    +claimTerritory(state, player, territory)
+    +placeInitialArmies(state, player, territory, armies)
+    +placeReinforcements(player, territory, armies, state)
+    +executeAttackRound(state, from, to, aDice, dDice)
+    +completeConquest(state, armies)
+    +fortify(state, player, from, to, armies)
+    +skipFortification(state)
+    +endPhase(state)
+  }
+}
+package service {
+  class GameSetupService
+  class TerritoryAssignmentService
+  class ReinforcementService
+  class GameFlowService
+  class AttackService {
+    -diceService : DiceRoller
+    +executeAttackRound(state, from, to, aDice, dDice)
+    +completeConquest(state, armies)
+  }
+  interface DiceRoller {
+    +multiRollDice(numberOfRolls : int) : List<Integer>
+  }
+  class DiceService
+  class FortifyService {
+    +prepareBoard(state)
+    +canFortify(state, player, from, to, armies) : boolean
+  }
+  class TerritoryAdjacencyService
+  class GameLoopService
+  class WinnerService
+  class EliminationService
+  class TerritoryService
+}
+package model {
+  class GameState {
+    -currentPlayer : Player
+    -currentPhase : GamePhase
+    -winner : Player
+    -gameFinished : boolean
+    +beginReinforcement(player : Player, armies : int)
+    +finishGame(winningPlayer : Player)
+    +setCurrentPlayer(player)
+    +setCurrentPhase(phase)
+  }
+  class Player
+  class Territory
+  class PendingConquest
+  class BattleResult
+  enum GamePhase
+}
+class "GameControllerTest.ScriptedDice" as ScriptedDice <<test only>>
+Main ..> GameController : creates service graph
+Main ..> PlayerSetupUI : injects controller
+Main ..> GameMainUI : injects controller
+PlayerSetupUI --> GameController
+GameMainUI --> GameController
+GameMainUI ..> GameState : reads for rendering
+GameController --> GameSetupService
+GameController --> TerritoryAssignmentService
+GameController --> ReinforcementService
+GameController --> GameFlowService
+GameController --> AttackService
+GameController --> FortifyService
+GameController --> GameLoopService
+GameController ..> TerritoryService : lookup
+GameController ..> GameState
+GameSetupService --> ReinforcementService
+GameFlowService --> ReinforcementService
+AttackService --> DiceRoller
+DiceService ..|> DiceRoller
+ScriptedDice ..|> DiceRoller
+AttackService --> TerritoryAdjacencyService
+AttackService ..> TerritoryService
+AttackService ..> BattleResult
+AttackService ..> PendingConquest
+FortifyService --> TerritoryAdjacencyService
+FortifyService --> GameFlowService
+GameLoopService --> WinnerService
+GameLoopService --> EliminationService
+GameLoopService ..> ReinforcementService : legacy end-turn path
+WinnerService ..> GameState : finishGame
+GameFlowService ..> GameState : beginReinforcement
+GameSetupService ..> GameState : beginReinforcement
+ReinforcementService ..> GameState : beginReinforcement
+GameState "1" --> "2..6" Player : players / turn order
+GameState "1" --> "42" Territory : board
+GameState "1" --> "0..1" PendingConquest
+GameState --> GamePhase
+Player "0..1" -- "0..42" Territory : ownership
+PendingConquest --> Territory : source / destination
+note bottom of GameState
+  finishGame commits winner, finished flag, ENDGAME
+  and clears pending conquest after validation.
+  beginReinforcement commits player, allocation,
+  phase and setup completion after validation.
+  Other mutable model APIs remain.
+end note
+note bottom of GameMainUI
+  Localization and disabled simulation helpers remain
+  outside the gameplay boundary. Views read models.
+end note
+@enduml

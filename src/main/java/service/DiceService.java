@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class DiceService {
+public class DiceService implements DiceRoller {
 
     private final Random rand;
     private final int maxRoll = 6;
 
-    DiceService(final Random inRand) {
+    public DiceService(final Random inRand) {
         this.rand = inRand;
     }
 
@@ -17,6 +17,7 @@ public class DiceService {
         return rand.nextInt(maxRoll) + 1;
     }
 
+    @Override
     public final List<Integer> multiRollDice(
             final int numberOfRolls
     ) {
@@ -34,3 +35,4 @@ public class DiceService {
     }
 
 }
+

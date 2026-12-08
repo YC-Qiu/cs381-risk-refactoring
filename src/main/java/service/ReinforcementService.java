@@ -46,8 +46,7 @@ public class ReinforcementService {
         Player currentPlayer = gameState.getCurrentPlayer();
         int reinforcements =
                 calculateTotalReinforcements(currentPlayer, gameState);
-        currentPlayer.setRemainingArmiesToPlace(reinforcements);
-        gameState.setCurrentPhase(GamePhase.REINFORCEMENT);
+        gameState.beginReinforcement(currentPlayer, reinforcements);
     }
 
     /**
@@ -194,3 +193,4 @@ public class ReinforcementService {
     }
 
 }
+

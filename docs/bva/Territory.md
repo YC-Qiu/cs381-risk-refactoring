@@ -9,3 +9,4 @@
 | TC3_setOwner_allowsNull  | territory.setOwner(null) | getOwner() == null | :white_check_mark: |
 | TC4_setArmyCount_negative  | setArmyCount(-1) | throws IllegalArgumentException | :white_check_mark: |
 | TC5_constructor_negativeArmy  | new Territory("Alaska", owner, -1, Continent.NORTH_AMERICA) | throws IllegalArgumentException | :white_check_mark: |
+

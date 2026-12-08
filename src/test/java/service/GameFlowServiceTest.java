@@ -119,7 +119,7 @@ public class GameFlowServiceTest {
     @Test
     void findNextActivePlayer_rejectsFinishedGame() {
         GameState gameState = createGameState(GamePhase.FORTIFY);
-        gameState.setGameFinished(true);
+        gameState.finishGame(gameState.getCurrentPlayer());
 
         assertThrows(
                 IllegalStateException.class,
@@ -213,7 +213,7 @@ public class GameFlowServiceTest {
     @Test
     void requirePhase_rejectsFinishedGameBeforePhaseCheck() {
         GameState gameState = createGameState(GamePhase.REINFORCEMENT);
-        gameState.setGameFinished(true);
+        gameState.finishGame(gameState.getCurrentPlayer());
 
         assertThrows(
                 IllegalStateException.class,
@@ -227,7 +227,7 @@ public class GameFlowServiceTest {
     @Test
     void requireActiveGame_rejectsFinishedGame() {
         GameState gameState = createGameState(GamePhase.FORTIFY);
-        gameState.setGameFinished(true);
+        gameState.finishGame(gameState.getCurrentPlayer());
 
         assertThrows(
                 IllegalStateException.class,
@@ -290,7 +290,6 @@ public class GameFlowServiceTest {
     @Test
     void beginTurn_rejectsDisallowedPhaseEvenWhenGameIsActive() {
         GameState gameState = createGameState(GamePhase.ATTACK);
-        gameState.setGameFinished(false);
 
         assertThrows(
                 IllegalStateException.class,
@@ -337,7 +336,6 @@ public class GameFlowServiceTest {
                 }
         );
         GameState gameState = createGameState(GamePhase.ATTACK);
-        gameState.setGameFinished(false);
 
         assertThrows(
                 IllegalStateException.class,
@@ -360,7 +358,7 @@ public class GameFlowServiceTest {
     @Test
     void beginTurn_rejectsFinishedGameBeforePhaseCheck() {
         GameState gameState = createGameState(GamePhase.FORTIFY);
-        gameState.setGameFinished(true);
+        gameState.finishGame(gameState.getCurrentPlayer());
 
         assertThrows(
                 IllegalStateException.class,
@@ -392,7 +390,11 @@ public class GameFlowServiceTest {
         gameState.setTurnOrder(players);
         gameState.setActivePlayers(players);
         gameState.setCurrentPlayer(playerOne);
-        gameState.setCurrentPhase(phase);
+        gameState.setCurrentPhase(phase == GamePhase.ENDGAME
+                ? GamePhase.ATTACK : phase);
+        if (phase == GamePhase.ENDGAME) {
+            gameState.finishGame(gameState.getCurrentPlayer());
+        }
         return gameState;
     }
 
@@ -404,3 +406,4 @@ public class GameFlowServiceTest {
         return new Player(id, name, color, 0, new ArrayList<>());
     }
 }
+

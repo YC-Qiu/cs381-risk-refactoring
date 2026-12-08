@@ -87,3 +87,4 @@
 
 `TerritoryAssignmentServiceTest` also covers `TerritoryService` because that class is a shared utility used by the assignment flow. A reflection-based test named `territoryService_privateConstructor_isCovered` exists only to cover the private utility constructor so PIT and line coverage include lines 12 and 14 in `src/main/java/service/TerritoryService.java`. This is coverage-only
 
+

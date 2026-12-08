@@ -440,3 +440,4 @@ public class PlayerTest {
         assertTrue(player.getControlledTerritories().isEmpty());
     }
 }
+
